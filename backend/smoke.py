@@ -8,7 +8,8 @@ import wave
 from io import BytesIO
 from urllib.request import Request, urlopen
 
-from .config import DATA, ffmpeg_command
+from .config import ffmpeg_command
+from .jobs import directory
 
 BASE = "http://127.0.0.1:8000"
 
@@ -47,7 +48,7 @@ def verify_video(job, dimensions):
     with request(job["video"]) as response:
         assert response.headers["Content-Type"].startswith("video/mp4")
         assert response.read(32)
-    path = DATA / "jobs" / job["id"] / job["video"].rsplit("/", 1)[-1]
+    path = directory(job["id"]) / job["video"].rsplit("/", 1)[-1]
     result = subprocess.run(
         [ffmpeg_command(), "-hide_banner", "-nostdin", "-i", str(path), "-map", "0:v",
          "-map", "0:a", "-progress", "pipe:1", "-f", "null", "-"],

@@ -1,14 +1,13 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
-import re
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from pydantic import Field
+from pydantic import BaseModel, Field
 
-from . import config, jobs, lesson
+from . import config, jobs, lesson, voices, workspace
 
 
 @asynccontextmanager
@@ -21,19 +20,87 @@ app = FastAPI(title="Tutor Maker", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
 
+@app.middleware("http")
+async def check_local_origin(request: Request, call_next):
+    origin = request.headers.get("origin")
+    allowed = {f"http://{host}:{port}" for host in ("127.0.0.1", "localhost")
+               for port in (5173, 8000)}
+    if origin and request.method not in {"GET", "HEAD", "OPTIONS"} and origin not in allowed:
+        return JSONResponse({"detail": "Use the local Tutor Maker dashboard."}, status_code=403)
+    return await call_next(request)
+
+
+@app.exception_handler(FileNotFoundError)
+async def not_found(request: Request, error: FileNotFoundError):
+    return JSONResponse({"detail": "Lesson or job not found."}, status_code=404)
+
+
+class VoiceChoice(BaseModel):
+    voice_id: str = Field(min_length=1, max_length=100)
+
+
+@app.get("/api/lessons")
+def list_lessons():
+    return workspace.list_lessons()
+
+
+@app.post("/api/lessons", status_code=201)
+def create_lesson(request: workspace.NewLesson):
+    return workspace.create(request.title)
+
+
+@app.get("/api/voices")
+def list_voices():
+    return voices.available()
+
+
+@app.get("/api/voices/catalog")
+def voice_catalog():
+    try:
+        return voices.downloadable()
+    except (OSError, ValueError) as error:
+        raise HTTPException(502, "Could not load the Piper catalog from Hugging Face.") from error
+
+
+@app.post("/api/voices/download")
+def download_voice(request: VoiceChoice):
+    try:
+        voice_id = voices.download(request.voice_id)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+    except OSError as error:
+        raise HTTPException(502, "The Piper voice download failed. Try again.") from error
+    return {"voice_id": voice_id, "voices": voices.available()}
+
+
+@app.put("/api/lesson/voice")
+def select_voice(request: VoiceChoice, lesson_id: str = workspace.DEFAULT):
+    try:
+        voices.resolve(request.voice_id)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+    return workspace.save_voice(lesson_id, request.voice_id)
+
+
+@app.put("/api/lesson/animation")
+def save_animation(request: workspace.Animation, lesson_id: str = workspace.DEFAULT):
+    return workspace.save_animation(lesson_id, request.code)
+
+
 class RenderRequest(lesson.Script):
+    allow_code: bool = False
     kind: Literal["voice", "preview", "export"]
     scene_id: int | None = Field(default=None, ge=1, le=30)
 
 
 @app.get("/api/lesson")
-def read_lesson():
-    return lesson.load()
+def read_lesson(lesson_id: str = workspace.DEFAULT):
+    return workspace.load(lesson_id)
 
 
 @app.put("/api/lesson")
-def save_lesson(script: lesson.Script):
-    return lesson.save(script)
+def save_lesson(script: lesson.Script, lesson_id: str = workspace.DEFAULT):
+    return workspace.save_script(lesson_id, script)
 
 
 @app.get("/api/tools")
@@ -43,16 +110,16 @@ def tools():
 
 
 @app.get("/api/jobs")
-def list_jobs():
-    return jobs.history()
+def list_jobs(lesson_id: str = workspace.DEFAULT):
+    return jobs.history(lesson_id)
 
 
 @app.post("/api/jobs", status_code=202)
-def create_job(request: RenderRequest):
+def create_job(request: RenderRequest, lesson_id: str = workspace.DEFAULT):
     if request.kind == "export" and request.scene_id is not None:
         raise HTTPException(422, "Export renders the full lesson.")
     try:
-        return jobs.start(request.kind, request.text, request.scene_id)
+        return jobs.start(request.kind, request.text, request.scene_id, lesson_id, request.allow_code)
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
     except RuntimeError as error:
@@ -60,9 +127,7 @@ def create_job(request: RenderRequest):
 
 
 def job_directory(job_id: str) -> Path:
-    if not re.fullmatch(r"[a-f0-9]{32}", job_id):
-        raise HTTPException(404, "Job not found.")
-    return jobs.ROOT / job_id
+    return jobs.directory(job_id)
 
 
 @app.get("/api/jobs/{job_id}")

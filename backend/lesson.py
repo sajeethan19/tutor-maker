@@ -39,7 +39,7 @@ class Script(BaseModel):
         return text
 
 
-def split(text: str) -> list[dict]:
+def split(text: str, *, counting: bool = True) -> list[dict]:
     paragraphs = re.split(r"\n\s*\n", text.strip())
     scenes = []
     for paragraph in paragraphs:
@@ -56,6 +56,9 @@ def split(text: str) -> list[dict]:
             scenes.append(chunk)
     result = []
     for index, content in enumerate(scenes, 1):
+        if not counting:
+            result.append({"id": index, "title": f"Scene {index}", "topic": "custom", "text": content})
+            continue
         lower = content.lower()
         topic = "custom"
         if "factorial" in lower:

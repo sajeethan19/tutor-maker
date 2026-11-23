@@ -1,0 +1,7 @@
+Imagine two people taking notes on separate laptops with no internet. Both laptops label their next note forty-two. When they sync, the same number now points to two different notes. How can the laptops create IDs without asking a central server?
+
+One answer is a U U I D, or universally unique identifier. Each device can generate one locally. On screen, the hyphens group thirty-two hexadecimal digits. Those digits represent one hundred twenty-eight bits. The highlighted four tells us this example uses version four.
+
+Version four has one hundred twenty-two random bits. That gives about five point three times ten to the thirty-six possible values. A collision is still possible. But even after generating one billion independent, uniformly random IDs, the chance of any collision is roughly one in ten quintillion.
+
+Now the laptops can sync their notes without sharing a counter. A database can still enforce uniqueness and reject a duplicate. If you also want IDs that sort roughly by creation time, version seven starts with a timestamp. The takeaway? Give each note an ID it can carry from one device to another.
