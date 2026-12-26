@@ -1,12 +1,13 @@
 # Shorts Maker 2.0
 
-Create original animated Instagram Reels about engineering and science for Sri Lankan viewers. Use expressive 2D cartoon characters and clear animated diagrams. The creator will supply the scripts. Choose Tamil, English, mixed dialogue or separate editions per script.
+Create original animated Instagram Reels about engineering and science for Sri Lankan viewers. Use expressive 2D cartoon characters and clear animated diagrams. Work from supplied scripts or write an original one when requested. Choose Tamil, English, mixed dialogue or separate editions per script.
 
 ## Working here
 
 - For episode planning, cast design, localization, animation or review, use [$sri-lanka-science-shorts](.agents/skills/sri-lanka-science-shorts/SKILL.md). Read that file directly if the skill has yet to appear in the session.
 - Check the [cast notes](.agents/skills/sri-lanka-science-shorts/references/cast.md) before writing or designing a scene with Ezio, Stark, Stephan, Peter or Loki. Record the creator’s decisions there so the next episode keeps continuity.
-- Until a script arrives, keep work to series development or the specific task requested. Once work begins, keep each episode under `episodes/<slug>/`. Preserve the source script separately from adaptations.
+- After each completed step that changes files, check the work and make a separate local Git commit for that step. Stage only the files or changes belonging to the task. Push only on request.
+- Keep each episode under `episodes/<slug>/`. Preserve the source script separately from adaptations.
 - This branch has its own history. Local caches, reference folders and dependencies from other branches can remain on disk. Leave them alone. No renderer or production dependencies have been selected yet.
 - Keep private recordings, credentials and voice continuation files out of Git. Share local previews for review. Publishing to Instagram needs an explicit request.
 
