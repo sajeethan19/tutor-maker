@@ -5,7 +5,7 @@ description: Develop original animated Instagram Reels about engineering and sci
 
 # Sri Lanka Science Shorts
 
-Start with the requested stage. For character work, read [cast notes](references/cast.md). For an episode, use the relevant parts of the [episode brief](references/episode-brief.md) to connect evidence, dialogue and motion. A script review can stay in chat.
+Start with the requested stage. For casting, dialogue or character work, read [cast notes](references/cast.md). For an episode, use the relevant parts of the [episode brief](references/episode-brief.md) to connect evidence, dialogue and motion. A script review can stay in chat.
 
 ## Find the question
 
@@ -25,7 +25,11 @@ Use the creator’s direction for this episode. When unspecified, recommend a fo
 
 Write spoken Sri Lankan Tamil in Tamil script unless the creator requests another form. Match their register. Use local vocabulary naturally and avoid forcing slang. Introduce a technical term through the action, then name it in the language the viewer is likely to recognise. Use plain conversational English. Keep a small pronunciation list for names, acronyms, numbers and units. Flag uncertain regional wording for a fluent speaker.
 
-## Make the mechanism visible
+## Stage the 2D animation
+
+Use expressive 2D cartoon acting and clear animated diagrams. Read the cast notes for the current lineup. Let a glance or gesture direct attention to the object. Use anticipation and a held reaction pose around the demonstration so the audience has time to see the result.
+
+Match the object to its diagram with a shared outline. Animate one change at a time. Give arrows a clear meaning, keep labels off moving parts and avoid relying on colour alone. Keep characters, moving components, annotations and captions on separate editable layers. For example, on a bicycle cutaway, hold the axle position fixed in the frame and mark one spoke so the viewer can track the turn.
 
 Give a character a prediction, show the test, let the result land, then connect it back to the opening question. Adapt that sequence to the supplied script. Get the viewer looking at the moving part before adding a label. Keep the cause and effect in the same shot when practical. Let different characters make discoveries across episodes.
 

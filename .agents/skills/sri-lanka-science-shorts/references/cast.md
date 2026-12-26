@@ -1,33 +1,48 @@
 # Recurring cast
 
-**Status** — Proposed for discussion. The creator chooses the cast and visual style. Treat these details as design suggestions until confirmed.
+The creator selected **Ezio, Stark, Stephan, Peter and Loki** for now. Use expressive 2D cartoons with clear animated diagrams. Choose the language for each script.
 
-## Nila · நிலா
+Treat these as original characters. The roles, looks and voices below are first design ideas. Let the script lead and use only the characters a scene needs. Keep the spelling **Stephan**. Check how the creator pronounces names before settling on Tamil spellings or recording dialogue.
 
-A practical maker who builds quick models from everyday objects. She sometimes starts building before she has heard the whole question. Her habit of testing her own guesses gives her a reason to change her mind on camera.
+## Ezio · the observer
 
-- **Silhouette** — High looped bun, boxy teal work shirt, sunflower-yellow pencil behind one ear.
-- **Movement** — Rolls up her sleeves, sets two objects side by side and taps the one thing she changed.
-- **Voice** — Warm, quick and direct. Slows down for the result. A sample line is “ஒன்றை மட்டும் மாற்றிப் பார்ப்போம்.” or “Let’s change just one thing.”
+Ezio notices small details on everyday trips around Sri Lanka and asks the question that opens the episode. A bicycle wheel or a rooftop tank can stop Ezio mid-sentence.
 
-## Kavin · கவின்
+- **Design** — Long, lean silhouette, swept curls, turquoise short-sleeved shirt and a small crossbody notebook.
+- **Performance** — A sudden stop, a slow lean towards the object, then one eyebrow lifts. Ask a short question and leave room for the viewer to guess.
 
-A sketch artist who notices odd details on everyday journeys. He draws his prediction before a test, then adjusts the drawing when he spots something new. His sketches can become full-screen cutaway diagrams.
+## Stark · the builder
 
-- **Silhouette** — Rounded curls, rust-orange overshirt, navy pocket sketchbook with a white elastic band.
-- **Movement** — Traces a path with his finger, pauses, then turns the sketchbook towards the viewer.
-- **Voice** — Playful and observant. Leaves a beat for viewers to guess. A sample line is “அப்போ, இது எந்தப் பக்கம் சுழலும்?” or “So which way will this turn?”
+Stark makes a tabletop version of a mechanism from workshop odds and ends. Sometimes the model needs one more adjustment before the test works.
 
-## Sillu · சில்லு
+- **Design** — Square silhouette, close-cropped hair, orange work apron over a cream tee and a folding ruler in the pocket.
+- **Performance** — Quick, clipped phrases while setting up. Step back and keep both hands clear when the mechanism moves.
 
-A palm-sized three-wheeled workshop robot with one front wheel, two rear wheels, a yellow shell and a dark face panel. A fold-out pointer directs the eye to a moving part. The pointer can also freeze beside the wrong prediction for a silent joke.
+## Stephan · the illustrator
 
-- **Movement** — Leans into a turn, settles on all three wheels, then extends the pointer. Keep Sillu beside the experiment so viewers can see the contact point.
-- **Sound** — A short rising chirp for a question, two soft clicks for a discovery. Repeat the cue visually with the eyes or pointer so the joke works muted.
-- **Limits** — Sillu can carry a real gauge or point to the result. Any displayed reading needs a source or a calculation.
+Stephan turns the object into a diagram. A line traced on a real part becomes the first stroke of the cutaway, keeping the viewer oriented.
 
-## Shared staging
+- **Design** — Tall upright silhouette, flat-topped hair, round glasses, plum overshirt and a broad chalk pencil.
+- **Performance** — Measured speech. Draw one line, pause for the motion, then name the part. Let a crooked diagram prompt an amused double take.
 
-Try a small neighbourhood repair bench with a view of the street. Bring the everyday object into frame before cutting to a diagram. Rotate who asks and who solves. Use only the cast members the scene needs.
+## Peter · the tester
 
-When a design is chosen, save its front, three-quarter and side views, expression sheet and relative height chart under `characters/<name>/`. Record the chosen filenames, colours, scale, voice direction and pronunciation here. Keep the same readable silhouette in a close-up and a phone-sized wide shot. Check the sample dialogue with the creator’s preferred Tamil register before recording.
+Peter makes a confident prediction, marks the starting position and runs the comparison. The running joke is how quickly Peter can turn a wrong guess into a better test.
+
+- **Design** — Compact silhouette, cloud of curls, lemon-yellow striped tee and a chunky stopwatch.
+- **Performance** — Bounce on the toes during the prediction. Freeze at the result, check the marker twice, then give a delighted grin.
+
+## Loki · the sceptic
+
+Loki spots the condition everyone overlooked. A dry question or a silent gesture can reveal that one variable changed between trials.
+
+- **Design** — Angular silhouette, side-swept fringe, coral jacket and a pair of small comparison cards.
+- **Performance** — Hold a deadpan expression, slide the two cards together and tap the mismatch. Give the answer time to register.
+
+## Staging for a phone screen
+
+Try a pair at a neighbourhood repair bench. Ezio and Stark work well for a question and a working model. Peter and Loki can test a prediction and catch an unfair comparison. Bring Stephan in when the important part is hidden inside the object. Rotate who makes the discovery.
+
+Keep each pose readable in silhouette. Exaggerate faces and gestures while preserving the mechanism’s physical behaviour. When cutting to a diagram, keep the part in the same position, orientation and colour. Use a distinct outline or pattern as a second cue. Return to the same view for the payoff.
+
+Once a design is chosen, keep front, three-quarter and side views, expressions and scale references under `characters/<name>/`. Record the selected asset paths, palette, pronunciation and voice direction here.
