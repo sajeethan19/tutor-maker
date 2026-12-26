@@ -1,0 +1,17 @@
+# Local files that can remain when switching from Tutor Maker
+/.tutor-maker/
+/.venv/
+/backend/__pycache__/
+/docs/docs-for-refer/
+/docs/workspace-ref-helpers/
+/examples/uuid-lesson/__pycache__/
+/dist/
+/node_modules/
+
+# Private settings and intermediate media
+.env
+.env.*
+!.env.example
+/episodes/*/work/
+/episodes/*/renders/
+*.dat

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sri Lanka Science Shorts"
+  short_description: "Animate engineering and science Reels for Sri Lanka"
+  default_prompt: "Use $sri-lanka-science-shorts to fact-check my script and plan an animated Instagram Reel for Sri Lankan viewers using our original cast."
